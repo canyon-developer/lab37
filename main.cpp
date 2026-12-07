@@ -36,5 +36,22 @@ int main() {
     cout << "Codes loaded: " << codeCount << endl;
     cout << "Hash table entries: " << hash_table.size() << endl;
 
+    // Stage 3: display the first 100 map entries and their lists.
+    cout << "First 100 map entries:" << endl;
+    int displayed = 0;
+
+    for (auto &entry : hash_table) {
+        if (displayed == 100) {
+            break;
+        }
+
+        cout << "Hash index " << entry.first << ": ";
+        for (string value : entry.second) {
+            cout << value << " ";
+        }
+        cout << endl;
+        displayed++;
+    }
+
     return 0;
 }
