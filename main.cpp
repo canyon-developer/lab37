@@ -1,9 +1,11 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <map>
+#include <list>
 using namespace std;
 
-int sum_ascii(string text) {
+int gen_hash_index(string text) {
     int total = 0;
     for (int i = 0; i < (int)text.length(); i++) {
         total += (int)text[i];
@@ -19,16 +21,20 @@ int main() {
         return 1;
     }
 
-    // Next step: read every code and add its ASCII sum to the total.
+    // Stage 2: put every code in the list for its hash index.
+    map<int, list<string>> hash_table;
     string code;
-    long long grandTotal = 0;
+    int codeCount = 0;
 
     while (inputFile >> code) {
-        grandTotal += sum_ascii(code);
+        int index = gen_hash_index(code);
+        hash_table[index].push_back(code);
+        codeCount++;
     }
 
     inputFile.close();
-    cout << "Grand total: " << grandTotal << endl;
+    cout << "Codes loaded: " << codeCount << endl;
+    cout << "Hash table entries: " << hash_table.size() << endl;
 
     return 0;
 }
