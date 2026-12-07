@@ -10,9 +10,17 @@ int sum_ascii(const string &text) {
 }
 
 int main() {
-    // Stage 1: test the function with a hand-checked example.
     const string sample = "ABC";
     cout << "ASCII sum of \"" << sample << "\": " << sum_ascii(sample) << '\n';
     cout << "Manual check: 65 + 66 + 67 = 198\n";
+
+    string text;
+    cout << "\nEnter a string: ";
+    if (!getline(cin, text)) {
+        cout << "Could not read a string.\n";
+        return 1;
+    }
+
+    cout << "ASCII sum of \"" << text << "\": " << sum_ascii(text) << '\n';
     return 0;
 }
