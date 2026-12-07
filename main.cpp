@@ -1,3 +1,6 @@
+// Name : Guimei Lin
+
+
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -203,6 +206,7 @@ int main() {
         cout << "3. Add a key" << endl;
         cout << "4. Remove a key" << endl;
         cout << "5. Modify a key" << endl;
+        cout << "6. Exit" << endl;
         cout << "Choice: ";
 
         if (!getline(cin, choice)) {
@@ -223,6 +227,11 @@ int main() {
         }
         else if (choice == "5") {
             modify_key(hash_table);
+        }
+        // Milestone 6: leave the menu and end the program.
+        else if (choice == "6") {
+            cout << "Goodbye." << endl;
+            break;
         }
         else {
             cout << "Invalid choice. Please choose a listed option." << endl;
