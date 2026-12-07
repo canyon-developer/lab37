@@ -19,17 +19,16 @@ int main() {
         return 1;
     }
 
-    // First step: read one code and check its ASCII sum.
+    // Next step: read every code and add its ASCII sum to the total.
     string code;
-    if (inputFile >> code) {
-        cout << "First code: " << code << endl;
-        cout << "ASCII sum: " << sum_ascii(code) << endl;
-    }
-    else {
-        cout << "Could not read a code from the file." << endl;
-        return 1;
+    long long grandTotal = 0;
+
+    while (inputFile >> code) {
+        grandTotal += sum_ascii(code);
     }
 
     inputFile.close();
+    cout << "Grand total: " << grandTotal << endl;
+
     return 0;
 }
