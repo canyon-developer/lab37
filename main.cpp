@@ -37,6 +37,52 @@ void print_entries(map<int, list<string>> &hash_table) {
     }
 }
 
+bool valid_key(string key) {
+    if (key.length() != 12) {
+        return false;
+    }
+
+    for (int i = 0; i < 12; i++) {
+        char ch = key[i];
+        if (!((ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'F'))) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool read_key(string prompt, string &key) {
+    cout << prompt;
+    if (!getline(cin, key)) {
+        return false;
+    }
+
+    if (!valid_key(key)) {
+        cout << "Keys must have 12 characters using 0-9 and A-F." << endl;
+        return false;
+    }
+    return true;
+}
+
+// Milestone 2, step 1: locate the bucket for a code.
+void check_bucket(map<int, list<string>> &hash_table) {
+    string key;
+    if (!read_key("Enter a key to check its bucket: ", key)) {
+        return;
+    }
+
+    int index = gen_hash_index(key);
+    cout << "Hash index: " << index << endl;
+
+    if (hash_table.count(index) == 0) {
+        cout << "Bucket " << index << " does not exist." << endl;
+    }
+    else {
+        cout << "Bucket " << index << " contains "
+             << hash_table[index].size() << " key(s)." << endl;
+    }
+}
+
 int main() {
     ifstream inputFile("lab-37-data.txt");
 
@@ -59,11 +105,11 @@ int main() {
     cout << "Codes loaded: " << codeCount << endl;
     cout << "Hash table entries: " << hash_table.size() << endl;
 
-    // Step 2: keep showing the menu after each choice.
     string choice;
     while (true) {
         cout << "\nLab 38 Menu" << endl;
         cout << "1. Print first 100 entries" << endl;
+        cout << "2. Check a hash bucket" << endl;
         cout << "Choice: ";
 
         if (!getline(cin, choice)) {
@@ -72,6 +118,9 @@ int main() {
 
         if (choice == "1") {
             print_entries(hash_table);
+        }
+        else if (choice == "2") {
+            check_bucket(hash_table);
         }
         else {
             cout << "Invalid choice. Please choose a listed option." << endl;
