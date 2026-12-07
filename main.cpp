@@ -134,6 +134,45 @@ void remove_key(map<int, list<string>> &hash_table) {
     cout << "Removed key " << key << "." << endl;
 }
 
+// Milestone 5: move the replacement code to its correct bucket.
+void modify_key(map<int, list<string>> &hash_table) {
+    string oldKey;
+    if (!read_key("Enter the key to modify: ", oldKey)) {
+        return;
+    }
+
+    if (!key_exists(hash_table, oldKey)) {
+        cout << "Key " << oldKey << " was not found." << endl;
+        return;
+    }
+
+    string newKey;
+    if (!read_key("Enter the replacement key: ", newKey)) {
+        return;
+    }
+
+    if (oldKey == newKey) {
+        cout << "The new key is the same as the old key." << endl;
+        return;
+    }
+
+    if (key_exists(hash_table, newKey)) {
+        cout << "Key " << newKey << " already exists." << endl;
+        return;
+    }
+
+    int oldIndex = gen_hash_index(oldKey);
+    int newIndex = gen_hash_index(newKey);
+
+    hash_table[newIndex].push_back(newKey);
+    hash_table[oldIndex].remove(oldKey);
+    if (hash_table[oldIndex].empty()) {
+        hash_table.erase(oldIndex);
+    }
+
+    cout << "Changed key " << oldKey << " to " << newKey << "." << endl;
+}
+
 int main() {
     ifstream inputFile("lab-37-data.txt");
 
@@ -163,6 +202,7 @@ int main() {
         cout << "2. Search for a key" << endl;
         cout << "3. Add a key" << endl;
         cout << "4. Remove a key" << endl;
+        cout << "5. Modify a key" << endl;
         cout << "Choice: ";
 
         if (!getline(cin, choice)) {
@@ -180,6 +220,9 @@ int main() {
         }
         else if (choice == "4") {
             remove_key(hash_table);
+        }
+        else if (choice == "5") {
+            modify_key(hash_table);
         }
         else {
             cout << "Invalid choice. Please choose a listed option." << endl;
