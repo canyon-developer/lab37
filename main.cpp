@@ -113,6 +113,27 @@ void add_key(map<int, list<string>> &hash_table) {
     cout << "Added key " << key << "." << endl;
 }
 
+// Milestone 4: remove only the requested code.
+void remove_key(map<int, list<string>> &hash_table) {
+    string key;
+    if (!read_key("Enter a key to remove: ", key)) {
+        return;
+    }
+
+    if (!key_exists(hash_table, key)) {
+        cout << "Key " << key << " was not found." << endl;
+        return;
+    }
+
+    int index = gen_hash_index(key);
+    hash_table[index].remove(key);
+    if (hash_table[index].empty()) {
+        hash_table.erase(index);
+    }
+
+    cout << "Removed key " << key << "." << endl;
+}
+
 int main() {
     ifstream inputFile("lab-37-data.txt");
 
@@ -141,6 +162,7 @@ int main() {
         cout << "1. Print first 100 entries" << endl;
         cout << "2. Search for a key" << endl;
         cout << "3. Add a key" << endl;
+        cout << "4. Remove a key" << endl;
         cout << "Choice: ";
 
         if (!getline(cin, choice)) {
@@ -155,6 +177,9 @@ int main() {
         }
         else if (choice == "3") {
             add_key(hash_table);
+        }
+        else if (choice == "4") {
+            remove_key(hash_table);
         }
         else {
             cout << "Invalid choice. Please choose a listed option." << endl;
