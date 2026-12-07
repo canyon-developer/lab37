@@ -1,26 +1,35 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 using namespace std;
 
-int sum_ascii(const string &text) {
+int sum_ascii(string text) {
     int total = 0;
-    for (unsigned char character : text)
-        total += int(character);
+    for (int i = 0; i < (int)text.length(); i++) {
+        total += (int)text[i];
+    }
     return total;
 }
 
 int main() {
-    const string sample = "ABC";
-    cout << "ASCII sum of \"" << sample << "\": " << sum_ascii(sample) << '\n';
-    cout << "Manual check: 65 + 66 + 67 = 198\n";
+    ifstream inputFile("lab-37-data.txt");
 
-    string text;
-    cout << "\nEnter a string: ";
-    if (!getline(cin, text)) {
-        cout << "Could not read a string.\n";
+    if (!inputFile) {
+        cout << "Could not open the file." << endl;
         return 1;
     }
 
-    cout << "ASCII sum of \"" << text << "\": " << sum_ascii(text) << '\n';
+    // First step: read one code and check its ASCII sum.
+    string code;
+    if (inputFile >> code) {
+        cout << "First code: " << code << endl;
+        cout << "ASCII sum: " << sum_ascii(code) << endl;
+    }
+    else {
+        cout << "Could not read a code from the file." << endl;
+        return 1;
+    }
+
+    inputFile.close();
     return 0;
 }
