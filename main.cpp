@@ -1,23 +1,18 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
-
-int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
-    
-
-    return 0;
+int sum_ascii(const string &text) {
+    int total = 0;
+    for (unsigned char character : text)
+        total += int(character);
+    return total;
 }
 
-/* 
-These targets are present in the dataset and can be used for testing:
-536B9DFC93AF
-1DA9D64D02A0
-666D109AA22E
-E1D2665B21EA
-*/
+int main() {
+    // Stage 1: test the function with a hand-checked example.
+    const string sample = "ABC";
+    cout << "ASCII sum of \"" << sample << "\": " << sum_ascii(sample) << '\n';
+    cout << "Manual check: 65 + 66 + 67 = 198\n";
+    return 0;
+}
