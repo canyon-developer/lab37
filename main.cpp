@@ -80,7 +80,7 @@ bool key_exists(map<int, list<string>> &hash_table, string key) {
     return false;
 }
 
-// Milestone 2, step 2: search for the exact code inside its bucket.
+// Milestone 2: search for the exact code inside its bucket.
 void search_key(map<int, list<string>> &hash_table) {
     string key;
     if (!read_key("Enter a key to search: ", key)) {
@@ -94,6 +94,23 @@ void search_key(map<int, list<string>> &hash_table) {
     else {
         cout << "Key " << key << " was not found." << endl;
     }
+}
+
+// Milestone 3: add a new code without adding duplicates.
+void add_key(map<int, list<string>> &hash_table) {
+    string key;
+    if (!read_key("Enter a key to add: ", key)) {
+        return;
+    }
+
+    if (key_exists(hash_table, key)) {
+        cout << "Key " << key << " already exists." << endl;
+        return;
+    }
+
+    int index = gen_hash_index(key);
+    hash_table[index].push_back(key);
+    cout << "Added key " << key << "." << endl;
 }
 
 int main() {
@@ -123,6 +140,7 @@ int main() {
         cout << "\nLab 38 Menu" << endl;
         cout << "1. Print first 100 entries" << endl;
         cout << "2. Search for a key" << endl;
+        cout << "3. Add a key" << endl;
         cout << "Choice: ";
 
         if (!getline(cin, choice)) {
@@ -134,6 +152,9 @@ int main() {
         }
         else if (choice == "2") {
             search_key(hash_table);
+        }
+        else if (choice == "3") {
+            add_key(hash_table);
         }
         else {
             cout << "Invalid choice. Please choose a listed option." << endl;
