@@ -59,21 +59,27 @@ int main() {
     cout << "Codes loaded: " << codeCount << endl;
     cout << "Hash table entries: " << hash_table.size() << endl;
 
-    // Step 1: show the menu once and handle one choice.
-    cout << "\nLab 38 Menu" << endl;
-    cout << "1. Print first 100 entries" << endl;
-    cout << "Choice: ";
-
+    // Step 2: keep showing the menu after each choice.
     string choice;
-    if (!getline(cin, choice)) {
-        return 0;
-    }
+    while (true) {
+        cout << "\nLab 38 Menu" << endl;
+        cout << "1. Print first 100 entries" << endl;
+        cout << "Choice: ";
 
-    if (choice == "1") {
-        print_entries(hash_table);
-    }
-    else {
-        cout << "Invalid choice. Please choose a listed option." << endl;
+        if (!getline(cin, choice)) {
+            break;
+        }
+
+        if (choice == "1") {
+            print_entries(hash_table);
+        }
+        else {
+            cout << "Invalid choice. Please choose a listed option." << endl;
+        }
+
+        if (!cin) {
+            break;
+        }
     }
 
     return 0;
